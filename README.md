@@ -1,0 +1,49 @@
+# 個人簡歷 v7｜研究島
+
+奶油手帳拼貼風（無綠色）的引導式簡報網站，單一 `index.html`（約 1.6 MB），照片、人物與小島圖皆內嵌，可離線開啟。未建／推 GitHub，未登入任何服務，無外部追蹤器、CDN 或 API key。
+
+## 結構（依核准腳本）
+0. 封面「歡迎來到我的研究島」：剪貼字標題、拍立得扇形卡、榮譽款人物視線跟隨滑鼠（上＝仰視、下＝俯視、左右＝側面）、「開始登島」一次點擊自動導覽約 3 分鐘（暫停／上一區／下一區／結束、鍵盤 ←／→／空白／Esc）。
+1. 島嶼地圖總覽：手繪小島、11 站地標與虛線路線、捲入時緩慢推近。
+2. 碼頭 30 秒速覽：拍立得數據卡。
+3. 研究島主路線：11 站，捲動 scrub 驅動虛線繪製與人物行走，拍立得故事卡含困難／行動／結果；機台故障站灰階低谷，金牌站星星爆發，競賽比讚款登場。
+4. 工廠區產學實作：操作機械手臂款人物。
+5. 頒獎台獲獎 12 卡：分類篩選、翻卡、星星爆發；頒獎正裝捧獎盒人物。
+6. 燈塔區表達與回饋：展會簡報麥克風人物。
+7. 結尾：下一站台科大智動所，往智慧製造發展；「這座島，還在長大」。已移除「給委員的話」。
+
+全站右下角拿筆電小子晴陪跑：往下滑向右跑、往上滑轉身向左、停下正面看你，點她換便利貼對話。
+
+## 人物素材
+使用 Zoya 上傳的兩張 360° 人物表，切出 12 個視角（榮譽款 5 視角、筆電款正／左／右、手臂款、獎盒款、麥克風款、比讚款），去背羽化後內嵌。
+
+## 技能應用（Emil + GSAP，皆原生離線實作，無 CDN）
+- Emil emil-design-eng：自訂 ease-out cubic-bezier(.23,1,.32,1)、按鈕 :active scale(.97)、70ms stagger、只動 transform/opacity、reduced-motion 降級。
+- GSAP core：transform 別名思維（translate/rotate/scale）。
+- GSAP ScrollTrigger：scrub 原理，路線繪製與站點進度綁定捲動（rAF 節流）。
+- GSAP timeline：導覽章節序列 12/18/18/60/18/22/16/16 秒，合計約 3 分鐘，可暫停／跳章。
+- prefers-reduced-motion：停用自動動畫與陪跑彈跳；無 JS 時內容可見。
+
+## 隱私
+noindex/nofollow/noarchive/nosnippet/noimageindex；頁尾指定版權原文；無青年百億／BCIT／加拿大內容；手機單欄與列印／存 PDF。
+
+## v7.1 平滑 360 跟隨修復
+- 封面榮譽款：15 個方向幀（5 欄×3 列，上/中/下視線），連續向量＋阻尼 rAF＋雙線性混合最近 4 幀，滑鼠/觸控拖曳皆可，閒置緩慢回正。
+- 陪跑筆電款：6 幀跑步循環，幀相位依捲動距離推進、方向翻轉、同步彈跳，停下回正面。
+- 套用 Emil（阻尼跟隨、transform/opacity）與 GSAP（scrub 原理）已檢查安全的文字版 skill，無外部程式碼/CDN。
+
+## v8 研究島封面（2026-12-15）
+粉橘水彩＋方格筆記本、剪貼字、貼紙卡；左探險人物 3x3 平滑視線、右 3D 等距小島（視差傾斜/漂浮/hover 發光/點擊 zoom 轉場）、島上 4 迷你人物行走/操作/討論循環；進入後獎牌導覽員 15 幀平滑視線＋滑鼠跟隨講解。元件容器 data-component: explorer/island/island-minis/medal-guide，可替換去背圖。技能：Emil（ease-out/按壓回饋/stagger/reduced-motion）、GSAP core/timeline/scrolltrigger 原生實作、Canvas 構圖；皆文字版安全 skill，無外部程式碼。
+
+## v9 正式版（2026-12-15，Zoya 核准檢查過的外部程式）
+- v8 備份：index-v8-backup.html
+- 真 3D：Three.js r187（npm three@0.187.0，MIT，mrdoob/three.js）本地 vendor/three.module.min.js + three.core.js（jsDelivr Terser 壓縮官方 build 檔），執行時無 CDN。
+  - three.module.min.js sha256 49bfc58c4097915b4fcf08ed1ee245c0da687f02d35908f38266dbd3d5324ac2
+  - three.core.js sha256 60880f0fd017e6ad08a80c2f0f7015c336ba0a5b6dbdde733b9272ca89eb95e2
+- 動畫：GSAP 3.15.1 + ScrollTrigger（GreenSock/Webflow，Standard no-charge license，免費含商用；非 MIT，不得做成與 Webflow 競爭的 no-code 動畫工具）本地 vendor/。
+  - gsap.min.js sha256 3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b
+  - ScrollTrigger.min.js sha256 b5bb360661f478f0ff6ffa11500d8ce5e2b6aaf6f7288237cdca3aac9548035a
+- 無追蹤器、無登入、無上傳、無 API key、無個資；no-WebGL 時顯示靜態小島圖備援。
+- 技能：Emil emil-design-eng、GSAP core/timeline/scrolltrigger/performance、Canvas 構圖（皆已檢查文字版 pinned）。
+
+- 2026-12-15 v9.1: removed ISLAND MAP overview section per Zoya; tour now 7 sections, island click enters dock.
