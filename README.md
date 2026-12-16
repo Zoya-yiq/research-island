@@ -65,3 +65,8 @@ noindex/nofollow/noarchive/nosnippet/noimageindex；頁尾指定版權原文；�
 - 保留 v10 全部內容：84 張照片/獎狀（補入 114-2 全班第一獎狀，學號遮罩版）、6 支影片、11 站、研究、產學、12 獲獎、照片牆、表達回饋、台科大結尾；無青年百億/BCIT/加拿大/給委員。
 - 效能：index 476KB；圖片懶載入、影片 preload=none、content-visibility、transform/opacity 動畫、單一 parallax rAF（離屏/隱藏暫停）、reduced-motion 降級。
 - Skill 實際讀取套用：emil_design_skills（wrapper、emil-design-eng、animation-performance、fix-layout-shift）、gsap_animation_skills（wrapper、gsap-core、gsap-scrolltrigger、gsap-performance；以原生實作減載入）、canvas_design（wrapper、upstream 構圖）。
+
+## v11.1 hero fix (2026-12-16)
+- Root cause: objects used <nav>, inheriting global nav top:0 + dark background, stretched over hero.
+- Bright full-bleed forest, no top pill nav in hero (appears after hero), scattered SVG object entrances (no emoji/ovals), dialogue only on click, badges removed from hero.
+- Skills read/applied: emil emil-design-eng + animation-performance; gsap core + performance (native); canvas composition.
