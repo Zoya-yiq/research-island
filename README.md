@@ -47,3 +47,8 @@ noindex/nofollow/noarchive/nosnippet/noimageindex；頁尾指定版權原文；�
 - 技能：Emil emil-design-eng、GSAP core/timeline/scrolltrigger/performance、Canvas 構圖（皆已檢查文字版 pinned）。
 
 - 2026-12-15 v9.1: removed ISLAND MAP overview section per Zoya; tour now 7 sections, island click enters dock.
+
+## v9.4 照片與影片牆（2026-12-16）
+- 新增 PART 04「照片與影片」相簿區（工廠區後、頒獎台前）：14 張真實照片拍立得牆（膠帶/傾斜/hover 扶正/點擊 lightbox 放大、Esc 關閉、焦點還原）＋ 6 支真實影片卡（poster、controls、playsinline、preload=none、同時只播一支）。照片與影片引用 Zoya 自己公開 portfolio 的 img/video URL（皆已驗證 200；mp4 為二進位無法 snapshot 推送），說明文字取自 portfolio 原文。
+- 封面新增 Photos・照片影片貼紙入口；自動導覽改 8 區（相簿區 30 秒），PART 編號順延。
+- 實際讀取並套用的已安裝 skill：emil_design_skills wrapper + emil-design-eng（ease-out cubic-bezier(.23,1,.32,1)、:active scale(.97)、hover 媒體查詢閘門、只動 transform/opacity、reduced-motion、lightbox 從 scale(.95) 進入）；gsap_animation_skills wrapper + gsap-core + gsap-scrolltrigger + gsap-performance（ScrollTrigger.batch 一次性 stagger 0.07s 進場、transform/opacity、load 後 refresh、reduced-motion 不設隱藏）；canvas_design wrapper + upstream（奶油手帳拼貼構圖、照片為主角、文字極簡、無綠色）。皆文字版 pinned skill，無新外部程式/CDN/追蹤器。
