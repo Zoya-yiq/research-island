@@ -52,3 +52,16 @@ noindex/nofollow/noarchive/nosnippet/noimageindex；頁尾指定版權原文；�
 - 新增 PART 04「照片與影片」相簿區（工廠區後、頒獎台前）：14 張真實照片拍立得牆（膠帶/傾斜/hover 扶正/點擊 lightbox 放大、Esc 關閉、焦點還原）＋ 6 支真實影片卡（poster、controls、playsinline、preload=none、同時只播一支）。照片與影片引用 Zoya 自己公開 portfolio 的 img/video URL（皆已驗證 200；mp4 為二進位無法 snapshot 推送），說明文字取自 portfolio 原文。
 - 封面新增 Photos・照片影片貼紙入口；自動導覽改 8 區（相簿區 30 秒），PART 編號順延。
 - 實際讀取並套用的已安裝 skill：emil_design_skills wrapper + emil-design-eng（ease-out cubic-bezier(.23,1,.32,1)、:active scale(.97)、hover 媒體查詢閘門、只動 transform/opacity、reduced-motion、lightbox 從 scale(.95) 進入）；gsap_animation_skills wrapper + gsap-core + gsap-scrolltrigger + gsap-performance（ScrollTrigger.batch 一次性 stagger 0.07s 進場、transform/opacity、load 後 refresh、reduced-motion 不設隱藏）；canvas_design wrapper + upstream（奶油手帳拼貼構圖、照片為主角、文字極簡、無綠色）。皆文字版 pinned skill，無新外部程式/CDN/追蹤器。
+
+## v10 全面重新設計（2026-12-16，Zoya：全部搬過來、整體重設計、很怪而且很卡）
+- 內容全遷移自 Zoya 公開 portfolio：83 張真實照片/獎狀（5 分類照片牆：產線與工廠 27、獎狀證照 17、競賽與發表 14、主持與服務 13、iENA 12）、6 支影片、11 站成長歷程、研究、產學、12 項獲獎/證照、表達回饋、速覽數據。仍排除青年百億/BCIT/加拿大/給委員，結尾台科大智動所/智慧製造。照片影片引用 portfolio 公開 URL（95 個資產 URL 全驗證 200），說明取自 portfolio 原文。
+- 結構：封面（剪貼字＋真實照片拼貼＋Q 人物滑鼠跟隨）→ 速覽 → 成長歷程 → 研究 → 產學與影片 → 獲獎 → 照片牆（分類篩選＋lightbox）→ 表達回饋 → 結尾；sticky 章節導覽。
+- 效能（卡頓主因與修法）：移除 Three.js 真 3D 與 GSAP vendor 載入（three 814KB＋gsap/scrolltrigger 118KB＋island3d 107KB 不再載入）、57 張 data-URI 內嵌圖（2.1MB HTML）改為 portfolio URL＋loading=lazy/decoding=async＋aspect-ratio 預留空間防 CLS，index.html 2,169,555 → 122,382 bytes；5 個 rAF 迴圈合併為 1 個（閒置/隱藏自動停）；星星軌跡限封面、90ms 節流、上限 12 顆；影片 preload=none＋poster、同時只播一支、切背景暫停；content-visibility:auto 跳過離屏章節渲染；動畫只用 transform/opacity；reduced-motion 與手機單欄降級。
+- 實際讀取並套用的 skill：emil_design_skills wrapper＋emil-design-eng＋animation-performance＋fix-layout-shift＋performance-cheatsheet（transform/opacity、ease-out、:active scale(.97)、hover 閘門、aspect-ratio 防 CLS、reduced-motion）；gsap_animation_skills wrapper＋gsap-core＋gsap-scrolltrigger＋gsap-performance（stagger 節奏與 transform 原則以原生 IntersectionObserver 實作以減載入，batch 進場概念）；canvas_design wrapper＋upstream（奶油手帳拼貼、照片為主角、文字極簡、無綠色）。
+- 限制：headless Chromium 截圖仍被 Hatch WebGL domain policy 擋下，未做像素級視覺 QA；照片依賴 portfolio 站資產（同帳號公開站）。
+
+## v11 秘密森林（2026-12-16，Zoya 選「照影片用苔蘚綠森林」）
+- 風格語言取自抖音作者 oiòi「walk with Zilin」秘密森林（全螢幕苔蘚場景、小徑粉紅小門、物件導覽、手寫弧排字、慢柔動效）；主視覺為原創生成插畫（182KB webp 內嵌），未複製作者圖文/IP。此站綠色為 Zoya 明確選擇，取代先前不用綠色規則（僅此站）。
+- 保留 v10 全部內容：84 張照片/獎狀（補入 114-2 全班第一獎狀，學號遮罩版）、6 支影片、11 站、研究、產學、12 獲獎、照片牆、表達回饋、台科大結尾；無青年百億/BCIT/加拿大/給委員。
+- 效能：index 476KB；圖片懶載入、影片 preload=none、content-visibility、transform/opacity 動畫、單一 parallax rAF（離屏/隱藏暫停）、reduced-motion 降級。
+- Skill 實際讀取套用：emil_design_skills（wrapper、emil-design-eng、animation-performance、fix-layout-shift）、gsap_animation_skills（wrapper、gsap-core、gsap-scrolltrigger、gsap-performance；以原生實作減載入）、canvas_design（wrapper、upstream 構圖）。
