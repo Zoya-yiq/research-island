@@ -70,3 +70,8 @@ noindex/nofollow/noarchive/nosnippet/noimageindex；頁尾指定版權原文；�
 - Root cause: objects used <nav>, inheriting global nav top:0 + dark background, stretched over hero.
 - Bright full-bleed forest, no top pill nav in hero (appears after hero), scattered SVG object entrances (no emoji/ovals), dialogue only on click, badges removed from hero.
 - Skills read/applied: emil emil-design-eng + animation-performance; gsap core + performance (native); canvas composition.
+
+## v11.2 cutout figures around sections (2026-12-16, Zoya: 這些人物可以放在四周)
+- 7 transparent cutout figures (me-booth, st-explain, st-farm, st-mc, st-medal, st-travel, st-wood) removed from photo-wall cards; placed as decorations around hero/section edges (9 placements, st-wood/st-medal reused small), full figure object-fit:contain, soft drop-shadow, gentle sway, pointer-events:none, hidden on mobile except cover/voice/ending small.
+- Photo wall now 76 real photos/certificates (產線與工廠27、主持與服務6、獎狀證照17、競賽與發表14、iENA12); no raw-filename captions anywhere (cutout captions from portfolio originals: iENA展位比讚/技專成果展解說/農場空心菜/畢業典禮司儀/TIE銅牌/羅騰堡比耶/木椅).
+- Skills read/applied: emil emil-design-eng + animation-performance + fix-layout-shift; gsap core + performance (native transform-only); canvas composition.
