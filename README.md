@@ -76,3 +76,8 @@ noindex/nofollow/noarchive/nosnippet/noimageindex；頁尾指定版權原文；�
 - Photo wall now 76 real photos/certificates (產線與工廠27、主持與服務6、獎狀證照17、競賽與發表14、iENA12); no raw-filename captions anywhere (cutout captions from portfolio originals: iENA展位比讚/技專成果展解說/農場空心菜/畢業典禮司儀/TIE銅牌/羅騰堡比耶/木椅).
 - Skills read/applied: emil emil-design-eng + animation-performance + fix-layout-shift; gsap core + performance (native transform-only); canvas composition.
 - v11.3: removed iENA ceremony stage photo (iena-ceremony.jpg, caption iENA 2026：頒獎典禮台上) entirely per Zoya; iENA wall category 12->11, wall total 75.
+
+## v11.4 獲獎卡配獎狀 + 移除 TOEIC (2026-12-19)
+- 獲獎紀錄每張卡配對應獎狀縮圖（object-fit:contain 不裁字、lazy、點開 lightbox 放大）：iENA 金牌、INNOPA、專利核准審定、TIE 銅牌、TSPE 金獎、技專入圍、奮發向上、校代表甄選第一名、連續四學期第一（113-1/113-2/114-1/114-2 四張小圖）、數位學伴、專業證照（CNC 乙級/TAIROA/AI 應用規劃師三張小圖；模具丙級無證照照片，未放圖）。配對依據 portfolio 原始圖說，未猜配。
+- 依 Zoya 指示全站移除 TOEIC：速覽卡改「專長」、獲獎 TOEIC 卡移除、照片牆 TOEIC 成績單移除；grep TOEIC/多益 = 0。照片牆 74 張（獎狀證照 16）。
+- Skills read/applied: emil emil-design-eng + animation-performance + fix-layout-shift (aspect-ratio 預留防 CLS、transform-only hover); gsap core + performance (native); canvas composition.
